@@ -11,6 +11,8 @@ import {
   Target,
   Users,
 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { AnimatedWords, CountUp, FrameBars, ParallaxY, Tilt } from '@/components/Effects';
 import { Candidate, JOB_PRESETS, SEED_CANDIDATES } from '@/lib/candidates';
 import {
   canonicalSkill,
@@ -152,9 +154,9 @@ export default function HomePage() {
 
       <div className="flex flex-col gap-6 p-5 md:p-8">
         {/* Hero + stats */}
-        <section className="border-2 border-primary/60 bg-white p-6 hard-shadow md:p-8">
+        <ParallaxY amount={10}><Tilt intensity={3} className="border-2 border-primary/60 bg-white p-6 hard-shadow md:p-8">
           <h1 className="max-w-4xl text-4xl font-extrabold text-stone-900 md:text-6xl">
-            Rank candidates against any job description
+            <AnimatedWords text="Rank candidates against any job description" />
           </h1>
           <p className="mt-4 max-w-3xl text-base text-stone-600 md:text-lg">
             Paste a JD, pick a preset, and SmartHire scores every candidate with a transparent
@@ -166,13 +168,13 @@ export default function HomePage() {
               <p className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.2em] text-primary">
                 <Users className="h-4 w-4" /> CANDIDATES RANKED
               </p>
-              <p className="stat-num mt-2 text-4xl font-bold text-stone-900">{pool.length}</p>
+              <p className="stat-num mt-2 text-4xl font-bold text-stone-900"><CountUp value={String(pool.length)} /></p>
             </div>
             <div className="border border-stone-300/60 bg-black/5 p-5">
               <p className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.2em] text-primary">
                 <Target className="h-4 w-4" /> AVERAGE SCORE
               </p>
-              <p className="stat-num mt-2 text-4xl font-bold text-stone-900">{avgScore}</p>
+              <p className="stat-num mt-2 text-4xl font-bold text-stone-900"><CountUp value={avgScore} /></p>
             </div>
             <div className="border border-stone-300/60 bg-black/5 p-5">
               <p className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.2em] text-primary">
@@ -189,10 +191,14 @@ export default function HomePage() {
               <p className="flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.2em] text-primary">
                 <Briefcase className="h-4 w-4" /> SHORTLIST 75+
               </p>
-              <p className="stat-num mt-2 text-4xl font-bold text-stone-900">{shortlisted}</p>
+              <p className="stat-num mt-2 text-4xl font-bold text-stone-900"><CountUp value={String(shortlisted)} /></p>
             </div>
           </div>
-        </section>
+          <div className="mt-6 border border-stone-300 bg-white p-4">
+            <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-[#D93F00]">FRAME-BY-FRAME · TOP 5 SCORES</p>
+            <FrameBars values={rankedAll.slice(0, 5).map((r) => r.score)} labels={rankedAll.slice(0, 5).map((r) => r.candidate.name.split(' ')[0])} />
+          </div>
+        </Tilt></ParallaxY>
 
         <div className="grid items-start gap-6 lg:grid-cols-[380px_1fr]">
           {/* Left: JD console */}
@@ -367,7 +373,7 @@ export default function HomePage() {
                   {visible.map((r, i) => {
                     const isSelected = selected?.candidate.id === r.candidate.id;
                     return (
-                      <li key={r.candidate.id}>
+                      <motion.li key={r.candidate.id} initial={{ opacity: 0, x: -28 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04, duration: 0.45, ease: 'easeOut' }}>
                         <button
                           type="button"
                           onClick={() => setSelectedId(r.candidate.id)}
@@ -397,7 +403,7 @@ export default function HomePage() {
                             </span>
                           </span>
                         </button>
-                      </li>
+                      </motion.li>
                     );
                   })}
                 </ul>
@@ -405,7 +411,7 @@ export default function HomePage() {
             </section>
 
             {selected && (
-              <section className="border-2 border-primary/60 bg-white p-5 md:p-6">
+              <Tilt intensity={3} className="border-2 border-primary/60 bg-white p-5 md:p-6">
                 <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-primary">
                   03 · SELECTED CANDIDATE
                 </p>
@@ -485,7 +491,7 @@ export default function HomePage() {
                     </div>
                   </div>
                 </div>
-              </section>
+              </Tilt>
             )}
           </div>
         </div>
