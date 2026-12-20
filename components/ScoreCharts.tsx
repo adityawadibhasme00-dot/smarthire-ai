@@ -18,14 +18,14 @@ const PRIMARY = '#ff4d00';
 const SECONDARY = '#eaaa00';
 const DANGER = '#c1272d';
 const PAPER = '#e8e0d0';
-const GRID = '#2a251f';
-const AXIS = '#a79c8a';
+const GRID = '#E7DFCE';
+const AXIS = '#6B6459';
 
 const TOOLTIP_STYLE = {
-  background: '#141210',
+  background: '#FFFFFF',
   border: '1px solid #ff4d00',
   borderRadius: 0,
-  color: '#f2ede3',
+  color: '#141210',
   fontFamily: "'JetBrains Mono', monospace",
   fontSize: 12,
 } as const;
@@ -48,9 +48,9 @@ function Panel({
   summary: string;
 }) {
   return (
-    <section className="border border-stone-700/70 bg-[#121110] p-5 md:p-6" aria-label={`${title}. ${summary}`}>
+    <section className="border border-stone-300/70 bg-white p-5 md:p-6" aria-label={`${title}. ${summary}`}>
       <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-primary">{kicker}</p>
-      <h3 className="mt-1 text-xl font-bold uppercase text-[#f2ede3]">{title}</h3>
+      <h3 className="mt-1 text-xl font-bold uppercase text-stone-900">{title}</h3>
       <div className="mt-4 h-64" role="img" aria-label={summary}>
         {children}
       </div>
@@ -79,7 +79,7 @@ export function ScoreDistribution({ ranked }: { ranked: RankedCandidate[] }) {
             stroke={AXIS}
             fontSize={11}
             tickLine={false}
-            axisLine={{ stroke: '#3a352e' }}
+            axisLine={{ stroke: '#C9C0AE' }}
             interval={0}
             angle={-24}
             textAnchor="end"
@@ -120,7 +120,7 @@ export function ShortlistFunnel({ ranked }: { ranked: RankedCandidate[] }) {
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, bottom: 8, left: -18 }}>
           <CartesianGrid stroke={GRID} vertical={false} />
-          <XAxis dataKey="name" stroke={AXIS} fontSize={12} tickLine={false} axisLine={{ stroke: '#3a352e' }} />
+          <XAxis dataKey="name" stroke={AXIS} fontSize={12} tickLine={false} axisLine={{ stroke: '#C9C0AE' }} />
           <YAxis stroke={AXIS} fontSize={12} tickLine={false} axisLine={false} allowDecimals={false} />
           <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
           <Bar name="Candidates" dataKey="candidates" radius={[0, 0, 0, 0]} barSize={44}>
