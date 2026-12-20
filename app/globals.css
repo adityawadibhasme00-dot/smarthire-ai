@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SmartHire AI — sharp-edge design system.
+   Ink black + warm stone + signal orange + amber + brick red.
+   Flat solid color only. Radius is always 0. */
+:root {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0b0b0b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0v56' fill='none' stroke='%23241f1a' stroke-width='1'/%3E%3C/svg%3E");
+  color: #f2ede3;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2 {
+  font-family: Archivo, Inter, ui-sans-serif, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-family: Archivo, Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.005em;
+}
+
+::selection {
+  background: #ff4d00;
+  color: #0b0b0b;
+}
+
+:focus-visible {
+  outline: 2px solid #ff4d00;
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141210;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff4d00;
+  border: 2px solid #141210;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff7038;
+}
+
+.hard-shadow {
+  box-shadow: 8px 8px 0 0 #ff4d00;
+}
+
+.stat-num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  accent-color: #ff4d00;
+}
