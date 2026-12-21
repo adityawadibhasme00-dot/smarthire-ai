@@ -14,8 +14,8 @@ import { RankedCandidate } from '@/lib/rank';
 
 /* Sharp graph system: square bars (radius 0), square tooltips,
    solid orange / amber / brick-red tiers. No soft area fills. */
-const PRIMARY = '#ff4d00';
-const SECONDARY = '#eaaa00';
+const PRIMARY = '#DB2777';
+const SECONDARY = '#D97706';
 const DANGER = '#c1272d';
 const PAPER = '#e8e0d0';
 const GRID = '#E7DFCE';
@@ -23,7 +23,7 @@ const AXIS = '#6B6459';
 
 const TOOLTIP_STYLE = {
   background: '#FFFFFF',
-  border: '1px solid #ff4d00',
+  border: '1px solid #DB2777',
   borderRadius: 0,
   color: '#141210',
   fontFamily: "'JetBrains Mono', monospace",

@@ -182,7 +182,7 @@ export function FrameBars({ values, labels }: { values: number[]; labels: string
         const eased = 1 - Math.pow(1 - raw, 3);
         const h = (base - top) * (v / 100) * eased;
         const x = 12 + i * slot + (slot - bw) / 2;
-        ctx.fillStyle = v >= 80 ? '#FF4D00' : v >= 55 ? '#EAAA00' : '#C1272D';
+        ctx.fillStyle = v >= 80 ? '#DB2777' : v >= 55 ? '#D97706' : '#C1272D';
         ctx.fillRect(x, base - h, bw, h);
         ctx.font = '11px monospace';
         ctx.textAlign = 'center';

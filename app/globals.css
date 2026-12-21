@@ -22,7 +22,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #f2ede3;
+  background-color: #fdf2f5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0v56' fill='none' stroke='%23141210' stroke-opacity='0.12' stroke-width='1'/%3E%3C/svg%3E");
   color: #141210;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
@@ -42,12 +42,12 @@ h3 {
 }
 
 ::selection {
-  background: #ff4d00;
+  background: #DB2777;
   color: #0b0b0b;
 }
 
 :focus-visible {
-  outline: 2px solid #ff4d00;
+  outline: 2px solid #DB2777;
   outline-offset: 2px;
 }
 
@@ -61,16 +61,16 @@ h3 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #ff4d00;
+  background: #DB2777;
   border: 2px solid #E8E0D0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff7038;
+  background: #EC4899;
 }
 
 .hard-shadow {
-  box-shadow: 8px 8px 0 0 #ff4d00;
+  box-shadow: 8px 8px 0 0 #DB2777;
 }
 
 .stat-num {
@@ -79,5 +79,5 @@ h3 {
 }
 
 input[type="range"] {
-  accent-color: #ff4d00;
+  accent-color: #DB2777;
 }

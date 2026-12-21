@@ -9,13 +9,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#0b0b0b',
-        foreground: '#f2ede3',
-        card: '#141210',
-        border: 'rgba(232,224,208,0.14)',
-        primary: '#ff4d00',
-        secondary: '#eaaa00',
-        accent: '#e8e0d0',
+        background: '#FDF2F5',
+        foreground: '#141210',
+        card: '#FFFFFF',
+        border: 'rgba(20,18,16,0.14)',
+        primary: '#DB2777',
+        secondary: '#9D174D',
+        accent: '#44403C',
         danger: '#c1272d'
       },
       fontFamily: {

@@ -195,7 +195,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="mt-6 border border-stone-300 bg-white p-4">
-            <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-[#D93F00]">FRAME-BY-FRAME · TOP 5 SCORES</p>
+            <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-[#DB2777]">FRAME-BY-FRAME · TOP 5 SCORES</p>
             <FrameBars values={rankedAll.slice(0, 5).map((r) => r.score)} labels={rankedAll.slice(0, 5).map((r) => r.candidate.name.split(' ')[0])} />
           </div>
         </Tilt></ParallaxY>
@@ -249,7 +249,7 @@ export default function HomePage() {
                 {requiredSkills.map((s) => (
                   <span
                     key={s}
-                    className="border border-primary/50 bg-primary/10 px-2 py-1 text-xs font-semibold text-[#D93F00]"
+                    className="border border-primary/50 bg-primary/10 px-2 py-1 text-xs font-semibold text-[#DB2777]"
                   >
                     {s}
                   </span>
@@ -390,7 +390,7 @@ export default function HomePage() {
                             <span className="block text-sm text-stone-500">
                               {r.candidate.title} · {r.candidate.location} · {r.candidate.yearsExperience}y
                             </span>
-                            <span className="mt-1 block text-xs text-[#D93F00]">
+                            <span className="mt-1 block text-xs text-[#DB2777]">
                               {r.matchedSkills.length}/{requiredSkills.length} required skills matched
                             </span>
                           </span>
@@ -451,7 +451,7 @@ export default function HomePage() {
                       <div className="mt-2 flex flex-wrap gap-2">
                         {selected.matchedSkills.length ? (
                           selected.matchedSkills.map((s) => (
-                            <span key={s} className="border border-primary/60 bg-primary/10 px-2 py-1 text-xs font-semibold text-[#D93F00]">
+                            <span key={s} className="border border-primary/60 bg-primary/10 px-2 py-1 text-xs font-semibold text-[#DB2777]">
                               {s}
                             </span>
                           ))
@@ -461,13 +461,13 @@ export default function HomePage() {
                       </div>
                     </div>
                     <div>
-                      <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#D93F00]">
+                      <p className="font-mono text-[11px] font-bold tracking-[0.2em] text-[#DB2777]">
                         GAPS ({selected.missingSkills.length})
                       </p>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {selected.missingSkills.length ? (
                           selected.missingSkills.map((s) => (
-                            <span key={s} className="border border-danger px-2 py-1 text-xs font-semibold text-[#D93F00]">
+                            <span key={s} className="border border-danger px-2 py-1 text-xs font-semibold text-[#DB2777]">
                               {s}
                             </span>
                           ))
